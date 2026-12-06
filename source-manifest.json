@@ -3,12 +3,18 @@
   "source_branch": "codex/local-results-dashboard",
   "data_commit": "71d8676b4713ac243b48233f11497c50afaae598",
   "files": {
-    "index.html": "8c34dd66d27aeca0512cb7e54de8a441019f0a6d11827c8d1b561daf32db4719",
+    "index.html": "3a792ac570b58aaac40b46d3d12be3c04dbb83252716c3fac0e58f05764346b7",
     "styles.css": "e674fe312e6e0c8948aaf1508e53821cdfdee0fa28d5e08d6d51c2c094837ce8",
     "app.js": "c458d1fcc4872aaf063df6153f6068615ab8e9403588ca83239a2420246b635b",
     "data.json": "4811dbf851869bf1709c0276aad29fb1ae52c08093a5a2205693048b6e77184d",
     "server.mjs": "2e031567b2a0936170053caf66f79e9d054199b61549ba67de15df27b5047615",
     "package.json": "0ad73a863162968e9d66f42c97d85524d7ebbfdfd8b493b85eef44205bd4895f",
-    "validate.mjs": "22d21b2497a608e0d93a87f48c5d32acabe146d380e647a81785293ed96f8258"
-  }
+    "validate.mjs": "22d21b2497a608e0d93a87f48c5d32acabe146d380e647a81785293ed96f8258",
+    "live.html": "aa4bddfe99c906f301a1670fd139b5c0782f30f72a41185365bd8dac9826ce1c",
+    "live.js": "ac48d372d303190cb10db9895bc43f6f8bcb6eb9b8adc4505d29331ca398e416",
+    "live.css": "95b0ffc8bd641e179bea80f29e0eb10ef3c5c1fcb970e148f60898e4c2721ba1",
+    "LIVE_DEMO.md": "739a3fd7ea31bbf79d915caf2774f0105b397135a21dc905a76d5aa59bda7d2b",
+    "Start-LiveDemo.ps1": "06cad56fc6365d2a309e6593ed8eb3eb5eb9df3711163fb990e0361733cd7039"
+  },
+  "source_commit": "c10c4f8f04031c55579a1f3f970046c627bea871"
 }
