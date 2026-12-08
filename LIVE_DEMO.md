@@ -145,3 +145,39 @@ Synthetic prompt token IDs preserve the recorded input/output lengths.
 The rule-based **Dynamic switch** is a separate option from **Learned switch**.
 Both retain the same 2-second minimum mode hold and admission limits. The 16×
 profile has been removed.
+
+### GCP rehearsal, December 7
+
+Two counterbalanced pairs used FCFS → learned, then learned → FCFS.
+
+| Pair | FCFS on time | Learned on time | Learned switches |
+| --- | ---: | ---: | ---: |
+| 1 | 12.11% (1,264) | 16.64% (1,736) | 14 |
+| 2 | 11.92% (1,244) | 24.70% (2,577) | 20 |
+
+Each episode contained 10,435 arrivals and zero backend errors. Learned dropped
+223 and 278 requests; FCFS dropped none. Full runs took about 131–132 seconds.
+These are all four rehearsal runs, not a filtered subset. The variation remains
+substantial, and this single previously inspected trace does not establish a
+general advantage. See `results/live-demo-seed27-20261207/summary.json`.
+
+For a short presentation, review the completed comparisons first, then start a
+new learned-switch run and discuss the first 30 seconds while it continues. The
+first DQN transition occurred at about 10 seconds in both rehearsals; it is not
+forced or guaranteed. Leave the run active to obtain a final score.
+
+### One-click live A/B
+
+Choose **A/B: FCFS → Learned** and click **Start live A/B**. The controller
+reserves the GPU experiment for both legs, runs the identical workload under
+FCFS, waits 5 seconds after all clients finish, then runs learned switching.
+Both legs share an `ab_id`; the comparison panel displays that exact pair.
+No inference runs overlap. Each leg retains its own 180-second safety limit.
+Stopping or failing either leg prevents the next one from starting.
+
+During the second leg, the dashed green queue is the first leg's measured FCFS
+queue at the same elapsed time; the solid purple line is the new learned run.
+This overlay compares sequential runs, not simultaneous workloads. It does not
+replay inference. Each leg sends fresh HTTP requests to the real model server.
+The original trace takes roughly 4.5 minutes for both legs. Completed results
+are restored from local status files when the controller restarts.
